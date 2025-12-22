@@ -1,110 +1,134 @@
-# FHEVM Hardhat Template
+# VoteKey
 
-A Hardhat-based template for developing Fully Homomorphic Encryption (FHE) enabled Solidity smart contracts using the
-FHEVM protocol by Zama.
+VoteKey is a fully homomorphic encrypted voting dApp. It lets anyone create a poll (2–4 options, start/end time), cast encrypted votes, keep tallies hidden until the deadline, decrypt results publicly after finalization, and publish verified clear results on-chain using Zama KMS proofs.
 
-## Quick Start
+## Project summary
 
-For detailed instructions see:
-[FHEVM Hardhat Quick Start Tutorial](https://docs.zama.ai/protocol/solidity-guides/getting-started/quick-start-tutorial)
+Voting systems often force a tradeoff between transparency and privacy. VoteKey removes that tradeoff by using fully homomorphic encryption (FHE): votes are encrypted client-side, tallies are computed on encrypted data, and no one can learn intermediate results until the poll ends. After the end time, anyone can finalize the poll, trigger public decryption, and then anchor the verified outcome on-chain.
 
-### Prerequisites
+## Problems solved
 
-- **Node.js**: Version 20 or higher
-- **npm or yarn/pnpm**: Package manager
+- Protects voter privacy without relying on a trusted tallying party.
+- Prevents early-result influence by keeping tallies encrypted until the poll ends.
+- Keeps the entire lifecycle verifiable on-chain, including public decryption proofs.
+- Enables community-owned finalization (anyone can finalize after end time).
+- Provides a clear on-chain record of the final, verified results.
 
-### Installation
+## Core features
 
-1. **Install dependencies**
+- Create polls with a name, 2–4 options, and start/end times.
+- Cast votes using client-side FHE encryption.
+- Tally votes on encrypted data while the poll is live.
+- Finalize any ended poll to enable public decryption.
+- Verify Zama KMS proofs on-chain and publish clear results.
+- Read views use viem, write interactions use ethers.
 
-   ```bash
-   npm install
-   ```
+## Advantages
 
-2. **Set up environment variables**
+- Privacy-first: no plaintext votes or interim results are exposed.
+- Trust-minimized: decryption is publicly verifiable with on-chain proofs.
+- Transparent lifecycle: all actions are recorded and auditable on-chain.
+- Permissionless finalization: no centralized operator needed to close polls.
+- Consistent UX: same UI flow for creators and voters, with deterministic states.
+- Extensible: supports new poll types and verification logic without changing the core flow.
 
-   ```bash
-   npx hardhat vars set MNEMONIC
+## Poll lifecycle
 
-   # Set your Infura API key for network access
-   npx hardhat vars set INFURA_API_KEY
+1. Create poll with metadata (name, options, start/end times).
+2. Poll becomes active at the start time.
+3. Voters encrypt their choice and submit the encrypted vote on-chain.
+4. Encrypted tally updates on-chain without revealing counts.
+5. After end time, anyone can finalize the poll.
+6. Finalization makes the encrypted tally publicly decryptable.
+7. Decryption results are verified on-chain via Zama KMS proofs.
+8. Verified results are published on-chain as clear counts.
 
-   # Optional: Set Etherscan API key for contract verification
-   npx hardhat vars set ETHERSCAN_API_KEY
-   ```
+## Architecture at a glance
 
-3. **Compile and test**
+- Smart contracts manage poll state, encrypted tallies, and proof verification.
+- Zama relayer handles encryption and decryption flows for the frontend.
+- Hardhat scripts deploy and export ABI artifacts.
+- React + Vite frontend guides users through the full lifecycle.
 
-   ```bash
-   npm run compile
-   npm run test
-   ```
+## Tech stack
 
-4. **Deploy to local network**
+- Smart contracts: Hardhat + TypeScript
+- Privacy: Zama FHEVM + KMS proofs
+- Frontend: React + Vite
+- Web3: viem (reads) + ethers (writes)
+- Tooling: hardhat-deploy, npm
 
-   ```bash
-   # Start a local FHEVM-ready node
-   npx hardhat node
-   # Deploy to local network
-   npx hardhat deploy --network localhost
-   ```
+## Repository structure
 
-5. **Deploy to Sepolia Testnet**
+- `contracts/` – Solidity contracts, including `VoteKey.sol`
+- `deploy/` – deployment scripts (Hardhat deploy)
+- `tasks/` – Hardhat tasks for manual interactions
+- `test/` – automated tests (including FHEVM mock)
+- `deployments/` – generated ABI artifacts and network deployments
+- `app/` – React + Vite frontend
 
-   ```bash
-   # Deploy to Sepolia
-   npx hardhat deploy --network sepolia
-   # Verify contract on Etherscan
-   npx hardhat verify --network sepolia <CONTRACT_ADDRESS>
-   ```
+## Setup
 
-6. **Test on Sepolia Testnet**
+Install dependencies:
 
-   ```bash
-   # Once deployed, you can run a simple test on Sepolia.
-   npx hardhat test --network sepolia
-   ```
-
-## 📁 Project Structure
-
-```
-fhevm-hardhat-template/
-├── contracts/           # Smart contract source files
-│   └── FHECounter.sol   # Example FHE counter contract
-├── deploy/              # Deployment scripts
-├── tasks/               # Hardhat custom tasks
-├── test/                # Test files
-├── hardhat.config.ts    # Hardhat configuration
-└── package.json         # Dependencies and scripts
+```bash
+npm install
 ```
 
-## 📜 Available Scripts
+Run the test suite (uses the FHEVM mock):
 
-| Script             | Description              |
-| ------------------ | ------------------------ |
-| `npm run compile`  | Compile all contracts    |
-| `npm run test`     | Run all tests            |
-| `npm run coverage` | Generate coverage report |
-| `npm run lint`     | Run linting checks       |
-| `npm run clean`    | Clean build artifacts    |
+```bash
+npm run test
+```
 
-## 📚 Documentation
+Local deployment with export (writes `deployments/hardhat.json` and `deployments/hardhat/VoteKey.json`):
 
-- [FHEVM Documentation](https://docs.zama.ai/fhevm)
-- [FHEVM Hardhat Setup Guide](https://docs.zama.ai/protocol/solidity-guides/getting-started/setup)
-- [FHEVM Testing Guide](https://docs.zama.ai/protocol/solidity-guides/development-guide/hardhat/write_test)
-- [FHEVM Hardhat Plugin](https://docs.zama.ai/protocol/solidity-guides/development-guide/hardhat)
+```bash
+npx hardhat deploy --network hardhat --reset --export deployments/hardhat.json
+```
 
-## 📄 License
+Sepolia deployment (requires `.env` with `PRIVATE_KEY` and `INFURA_API_KEY`; do not use a mnemonic):
 
-This project is licensed under the BSD-3-Clause-Clear License. See the [LICENSE](LICENSE) file for details.
+```bash
+npx hardhat deploy --network sepolia
+```
 
-## 🆘 Support
+## Frontend integration notes
 
-- **GitHub Issues**: [Report bugs or request features](https://github.com/zama-ai/fhevm/issues)
-- **Documentation**: [FHEVM Docs](https://docs.zama.ai)
-- **Community**: [Zama Discord](https://discord.gg/zama)
+- Reads use viem; writes use ethers.
+- ABI must be copied from `deployments/sepolia/VoteKey.json`.
+- Update the deployed Sepolia address in `app/src/config/contracts.ts`.
+- Encryption and decryption flows are handled via `@zama-fhe/relayer-sdk`.
+- The frontend does not use localhost networks or localstorage.
+- Frontend configuration is explicit in code; no frontend environment variables.
 
----
+## Security and privacy model
 
-**Built with ❤️ by the Zama team**
+- Votes are encrypted on the client, and only encrypted values are stored on-chain.
+- Tallies remain encrypted until the poll ends, preventing early-result influence.
+- Public decryption is enabled only after finalization.
+- Decryption results are verified on-chain using Zama KMS proofs before publication.
+
+## Limitations and assumptions
+
+- FHE operations are more expensive than plaintext operations.
+- Decryption requires the Zama relayer and KMS proof flow.
+- Poll option count is limited to 2–4 by design.
+- On-chain verification assumes valid Zama proof generation.
+
+## Future roadmap
+
+- Multi-round and ranked-choice polls.
+- Delegated voting and weighted voting models.
+- Optional anti-sybil integrations while preserving privacy.
+- UX improvements for low-bandwidth and mobile environments.
+- Dashboarding for analytics once results are public.
+- Formal verification for critical contract components.
+- Gas and proof optimization for larger polls.
+
+## Quick reference
+
+- Contract entry: `contracts/VoteKey.sol`
+- Deploy script: `deploy/deploy.ts`
+- Tasks: `tasks/VoteKey.ts`
+- Frontend: `app/`

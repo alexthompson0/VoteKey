@@ -1,0 +1,82 @@
+.vote-layout {
+  min-height: 100vh;
+  color: #0d0f1a;
+}
+
+.vote-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 20px;
+  align-items: start;
+  margin: 18px 0 36px;
+}
+
+.hero > div:first-child {
+  background: linear-gradient(145deg, #0f172a, #10152f);
+  color: #e6ebff;
+  padding: 32px;
+  border-radius: var(--radius);
+  box-shadow: 0 15px 40px rgba(15, 23, 42, 0.35);
+}
+
+.hero h2 {
+  margin: 6px 0 10px 0;
+  font-size: 28px;
+}
+
+.hero .lede {
+  color: #b8c0ff;
+  max-width: 620px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.hero-card {
+  background: #ffffff;
+  border-radius: var(--radius);
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.12);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.polls-section h3 {
+  margin: 2px 0;
+}
+
+.poll-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.empty-state {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  border: 1px dashed #d1d5db;
+  color: #4b5563;
+}
+
+.ghost {
+  align-self: flex-start;
+}

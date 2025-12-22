@@ -1,0 +1,109 @@
+.poll-card {
+  background: #ffffff;
+  border-radius: var(--radius);
+  border: 1px solid #e5e7eb;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.poll-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.poll-card h4 {
+  margin: 4px 0;
+}
+
+.status {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.status.live {
+  background: rgba(34, 197, 94, 0.14);
+  color: #166534;
+}
+
+.status.awaiting-finalize {
+  background: rgba(248, 180, 64, 0.16);
+  color: #92400e;
+}
+
+.status.decryptable {
+  background: rgba(59, 130, 246, 0.14);
+  color: #1d4ed8;
+}
+
+.status.published {
+  background: rgba(16, 185, 129, 0.14);
+  color: #065f46;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.meta-label {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.meta-value {
+  margin: 2px 0 0 0;
+  font-weight: 600;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.option input {
+  width: 16px;
+  height: 16px;
+}
+
+.option-name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.option.selected {
+  border-color: #c7d2fe;
+  background: #f5f7ff;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cta-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
